@@ -52,8 +52,10 @@ npm run icon       # build/icon.png aus build/icon.svg neu erzeugen
 ```
 
 Die Programme sind nicht signiert:
-- **macOS:** ZIP entpacken, `Echobefund.app` nach „Programme“ ziehen, beim ersten Start Rechtsklick → „Öffnen“.
-  Falls „beschädigt“ gemeldet wird: `xattr -cr /Applications/Echobefund.app`
+- **macOS:** ZIP entpacken und `Echobefund.app` nach „Programme“ ziehen. Beim ersten Start meldet macOS,
+  dass Apple die App nicht überprüfen konnte: auf „Fertig“ klicken, dann Systemeinstellungen →
+  Datenschutz & Sicherheit → ganz unten „Dennoch öffnen“. (Rechtsklick → „Öffnen“ wirkt seit macOS 15 nicht mehr.)
+  Erscheint der Knopf nicht oder wird „beschädigt“ gemeldet: `xattr -dr com.apple.quarantine /Applications/Echobefund.app`
 - **Windows:** SmartScreen → „Weitere Informationen“ → „Trotzdem ausführen“.
   Die portable .exe entpackt sich bei jedem Start kurz in einen Temp-Ordner (Start dauert 2–5 s).
 
